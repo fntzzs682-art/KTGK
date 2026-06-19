@@ -1,0 +1,36 @@
+@model KTGK.Models.Room_BCS240030
+
+@{
+    ViewData["Title"] = "Xóa phòng";
+}
+
+<h1>Xóa phòng</h1>
+
+@if (ViewBag.IsOccupied == true)
+{
+    <div class="alert alert-danger">
+        Không thể xóa phòng <strong>@Model.Name</strong> vì đang có người sử dụng (phòng chưa trống).
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+}
+else
+{
+    <div class="alert alert-warning">Bạn có chắc chắn muốn xóa phòng này? Hành động này cũng sẽ xóa toàn bộ ảnh của phòng.</div>
+
+    <dl class="row">
+        <dt class="col-sm-3">Tên phòng</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">Loại phòng</dt>
+        <dd class="col-sm-9">@Model.RoomType?.Name</dd>
+
+        <dt class="col-sm-3">Giá</dt>
+        <dd class="col-sm-9">@Model.Price.ToString("N0") VNĐ</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+}

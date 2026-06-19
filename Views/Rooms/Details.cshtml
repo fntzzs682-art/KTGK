@@ -1,0 +1,52 @@
+@model KTGK.Models.Room_BCS240030
+
+@{
+    ViewData["Title"] = "Chi tiết phòng";
+}
+
+<h1>Chi tiết phòng: @Model.Name</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Loại phòng</dt>
+    <dd class="col-sm-9">@Model.RoomType?.Name</dd>
+
+    <dt class="col-sm-3">Giá</dt>
+    <dd class="col-sm-9">@Model.Price.ToString("N0") VNĐ</dd>
+
+    <dt class="col-sm-3">Diện tích</dt>
+    <dd class="col-sm-9">@Model.Area.ToString("N1") m²</dd>
+
+    <dt class="col-sm-3">Giá / m²</dt>
+    <dd class="col-sm-9">@Model.PricePerSquareMeter.ToString("N0") VNĐ</dd>
+
+    <dt class="col-sm-3">Trạng thái</dt>
+    <dd class="col-sm-9">@(Model.IsAvailable ? "Còn phòng" : "Hết phòng")</dd>
+
+    <dt class="col-sm-3">Mô tả</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+</dl>
+
+<h4>Hình ảnh</h4>
+@if (!Model.RoomImages.Any())
+{
+    <p class="text-muted">Phòng chưa có ảnh nào.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var img in Model.RoomImages)
+        {
+            <div class="col-md-3 mb-3">
+                <img src="@img.ImageUrl" class="img-fluid border" style="max-height:150px" />
+                @if (img.IsThumbnail)
+                {
+                    <span class="badge bg-success">Ảnh đại diện</span>
+                }
+            </div>
+        }
+    </div>
+}
+
+<a asp-action="Images" asp-route-id="@Model.Id" class="btn btn-secondary">Quản lý ảnh</a>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Sửa</a>
+<a asp-action="Index" class="btn btn-link">Quay lại danh sách</a>

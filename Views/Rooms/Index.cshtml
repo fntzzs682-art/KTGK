@@ -1,0 +1,88 @@
+@model KTGK.Models.RoomListViewModel
+
+@{
+    ViewData["Title"] = "Danh sách phòng trọ";
+}
+
+<h1>Danh sách phòng trọ</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ Thêm phòng mới</a>
+</p>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input type="text" name="searchName" value="@Model.SearchName" class="form-control" placeholder="Tìm theo tên phòng..." />
+    </div>
+    <div class="col-md-2">
+        <select name="roomTypeId" asp-items="Model.RoomTypeOptions" class="form-select">
+            <option value="">-- Loại phòng --</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="isAvailable" class="form-select">
+            <option value="">-- Trạng thái --</option>
+            <option value="true" selected="@(Model.IsAvailable == true)">Còn phòng</option>
+            <option value="false" selected="@(Model.IsAvailable == false)">Hết phòng</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <input type="number" name="maxPrice" value="@Model.MaxPrice" class="form-control" placeholder="Giá tối đa" />
+    </div>
+    <div class="col-md-2">
+        <select name="sortOrder" class="form-select">
+            <option value="">-- Sắp xếp --</option>
+            <option value="price_asc" selected="@(Model.SortOrder == "price_asc")">Giá tăng dần</option>
+            <option value="price_desc" selected="@(Model.SortOrder == "price_desc")">Giá giảm dần</option>
+            <option value="area_desc" selected="@(Model.SortOrder == "area_desc")">Diện tích giảm dần</option>
+        </select>
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-secondary w-100">Lọc</button>
+    </div>
+</form>
+
+@if (ViewBag.NoResultMessage != null)
+{
+    <div class="alert alert-warning">@ViewBag.NoResultMessage</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Tên phòng</th>
+                <th>Loại phòng</th>
+                <th>Giá (VNĐ)</th>
+                <th>Diện tích (m²)</th>
+                <th>Giá/m²</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var room in Model.Rooms)
+            {
+                <tr>
+                    <td>@room.Name</td>
+                    <td>@room.RoomType?.Name</td>
+                    <td>@room.Price.ToString("N0")</td>
+                    <td>@room.Area.ToString("N1")</td>
+                    <td>@room.PricePerSquareMeter.ToString("N0")</td>
+                    <td>@(room.IsAvailable ? "Còn phòng" : "Hết phòng")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@room.Id" class="btn btn-sm btn-info">Xem</a>
+                        <a asp-action="Edit" asp-route-id="@room.Id" class="btn btn-sm btn-warning">Sửa</a>
+                        <a asp-action="Images" asp-route-id="@room.Id" class="btn btn-sm btn-secondary">Ảnh</a>
+                        <a asp-action="Delete" asp-route-id="@room.Id" class="btn btn-sm btn-danger">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,39 @@
+@model IEnumerable<KTGK.Models.RoomType_BCS240030>
+
+@{
+    ViewData["Title"] = "Danh sách loại phòng";
+}
+
+<h1>Danh sách loại phòng</h1>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<p><a asp-action="Create" class="btn btn-primary">+ Thêm loại phòng</a></p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên loại phòng</th>
+            <th>Mô tả</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var rt in Model)
+        {
+            <tr>
+                <td>@rt.Name</td>
+                <td>@rt.Description</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@rt.Id" class="btn btn-sm btn-warning">Sửa</a>
+                    <a asp-action="Delete" asp-route-id="@rt.Id" class="btn btn-sm btn-danger">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Rooms" asp-action="Index" class="btn btn-link">Quay lại danh sách phòng</a>

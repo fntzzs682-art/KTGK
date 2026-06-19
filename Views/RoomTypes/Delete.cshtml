@@ -1,0 +1,32 @@
+@model KTGK.Models.RoomType_BCS240030
+
+@{
+    ViewData["Title"] = "Xóa loại phòng";
+}
+
+<h1>Xóa loại phòng</h1>
+
+@if (ViewBag.IsInUse == true)
+{
+    <div class="alert alert-danger">
+        Không thể xóa loại phòng <strong>@Model.Name</strong> vì đang có phòng sử dụng loại này.
+        Vui lòng chuyển hoặc xóa các phòng thuộc loại này trước.
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+}
+else
+{
+    <div class="alert alert-warning">Bạn có chắc chắn muốn xóa loại phòng này?</div>
+    <dl class="row">
+        <dt class="col-sm-3">Tên</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+        <dt class="col-sm-3">Mô tả</dt>
+        <dd class="col-sm-9">@Model.Description</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+}

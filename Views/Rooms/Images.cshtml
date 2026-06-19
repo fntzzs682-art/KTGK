@@ -1,0 +1,59 @@
+@model KTGK.Models.Room_BCS240030
+
+@{
+    ViewData["Title"] = "Quản lý ảnh - " + Model.Name;
+}
+
+<h1>Quản lý ảnh: @Model.Name</h1>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<form asp-action="AddImage" method="post" class="row g-2 mb-4">
+    <input type="hidden" name="roomId" value="@Model.Id" />
+    <div class="col-md-8">
+        <input type="text" name="imageUrl" class="form-control" placeholder="Nhập đường dẫn ảnh (URL)..." required />
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary">+ Thêm ảnh</button>
+    </div>
+</form>
+
+@if (ViewBag.NoImageMessage != null)
+{
+    <div class="alert alert-warning">@ViewBag.NoImageMessage</div>
+}
+else
+{
+    <div class="row">
+        @foreach (var img in Model.RoomImages)
+        {
+            <div class="col-md-3 mb-3 text-center border p-2">
+                <img src="@img.ImageUrl" class="img-fluid mb-2" style="max-height:150px" />
+                <div>
+                    @if (img.IsThumbnail)
+                    {
+                        <span class="badge bg-success mb-2">Ảnh đại diện</span>
+                    }
+                    else
+                    {
+                        <form asp-action="SetThumbnail" method="post" class="d-inline">
+                            <input type="hidden" name="imageId" value="@img.Id" />
+                            <input type="hidden" name="roomId" value="@Model.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-success">Đặt làm đại diện</button>
+                        </form>
+                    }
+                </div>
+                <form asp-action="DeleteImage" method="post" class="mt-1">
+                    <input type="hidden" name="imageId" value="@img.Id" />
+                    <input type="hidden" name="roomId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Xóa ảnh</button>
+                </form>
+            </div>
+        }
+    </div>
+}
+
+<a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Quay lại chi tiết phòng</a>
